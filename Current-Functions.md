@@ -1,3 +1,4 @@
+
 #### `get_url()` #####
   It will return the appended url of the current script.
   Ex.. `index.php` = `home`, `index.php/test/test` = `test/test`
