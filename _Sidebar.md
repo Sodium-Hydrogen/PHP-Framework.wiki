@@ -1,95 +1,96 @@
 # Functions #
 
-[add_footer](current-functions#add_footer)
+[add_footer](Current-Functions#add_footer)
 
-[add_link](current-functions#add_link)
+[add_link](Current-Functions#add_link)
 
-[add_page](current-functions#add_page)
+[add_page](Current-Functions#add_page)
 
-[add_post](current-functions#add_post)
+[add_post](Current-Functions#add_post)
 
-[admin_change_password](current-functions#admin_change_password)
+[admin_change_password](Current-Functions#admin_change_password)
 
-[change_password](current-functions#change_password)
+[change_password](Current-Functions#change_password)
 
-[check_attemps](current-functions#check_attemps)
+[check_attemps](Current-Functions#check_attemps)
 
-[clean_long_session_table](current-functions#clean_long_session_table)
+[clean_long_session_table](Current-Functions#clean_long_session_table)
 
-[clear_fails](current-functions#clear_fails)
+[clear_fails](Current-Functions#clear_fails)
 
-[create_account](current-functions#create_account)
+[create_account](Current-Functions#create_account)
 
-[create_config](current-functions#create_config)
+[create_config](Current-Functions#create_config)
 
-[create_long_session](current-functions#create_long_session)
+[create_long_session](Current-Functions#create_long_session)
 
-[delete_account](current-functions#delete_account)
+[delete_account](Current-Functions#delete_account)
 
-[delete_config](current-functions#delete_config)
+[delete_config](Current-Functions#delete_config)
 
-[delete_footer](current-functions#delete_footer)
+[delete_footer](Current-Functions#delete_footer)
 
-[delete_link](current-functions#delete_link)
+[delete_link](Current-Functions#delete_link)
 
-[delete_page](current-functions#delete_page)
+[delete_page](Current-Functions#delete_page)
 
-[delete_post](current-functions#delete_post)
+[delete_post](Current-Functions#delete_post)
 
-[destroy_long_session](current-functions#destroy_long_session)
+[destroy_long_session](Current-Functions#destroy_long_session)
 
-[fetch_content](current-functions#fetch_content)
+[fetch_content](Current-Functions#fetch_content)
 
-[fetch_footer](current-functions#fetch_footer)
+[fetch_footer](Current-Functions#fetch_footer)
 
-[force_refresh](current-functions#force_refresh)
+[force_refresh](Current-Functions#force_refresh)
 
-[get_all_extended](current-functions#get_all_extended)
+[get_all_extended](Current-Functions#get_all_extended)
 
-[get_all_footers](current-functions#get_all_footers)
+[get_all_footers](Current-Functions#get_all_footers)
 
-[get_configs](current-functions#get_configs)
+[get_configs](Current-Functions#get_configs)
 
-[get_error_message](current-functions#get_error_message)
+[get_error_message](Current-Functions#get_error_message)
 
-[get_url](current-functions#get_url)
+[get_url](Current-Functions#get_url)
 
-[load_logged_header](current-functions#load_logged_header)
+[load_logged_header](Current-Functions#load_logged_header)
 
-[load_page_head](current-functions#load_page_head)
+[load_page_head](Current-Functions#load_page_head)
 
-[load_variables_from_database](current-functions#load_variables_from_database)
+[load_variables_from_database](Current-Functions#load_variables_from_database)
 
-[login](current-functions#login)
+[login](Current-Functions#login)
 
-[login_extended](current-functions#login_extended)
+[login_extended](Current-Functions#login_extended)
 
-[logout_all_extended](current-functions#logout_all_extended)
+[logout_all_extended](Current-Functions#logout_all_extended)
 
-[queue_body](current-functions#queue_body)
+[queue_body](Current-Functions#queue_body)
 
-[queue_header](current-functions#queue_header)
+[queue_header](Current-Functions#queue_header)
 
-[refresh_session](current-functions#refresh_session)
+[refresh_session](Current-Functions#refresh_session)
 
-[request_page_head](current-functions#request_page_head)
+[request_page_head](Current-Functions#request_page_head)
 
-[save_fail](current-functions#save_fail)
+[save_fail](Current-Functions#save_fail)
 
-[save_footer](current-functions#save_footer)
+[save_footer](Current-Functions#save_footer)
 
-[save_page](current-functions#save_page)
+[save_page](Current-Functions#save_page)
 
-[save_post](current-functions#save_post)
+[save_post](Current-Functions#save_post)
 
-[secure_key](current-functions#secure_key)
+[secure_key](Current-Functions#secure_key)
 
-[setup_database](current-functions#setup_database)
+[setup_database](Current-Functions#setup_database)
 
-[update_configs](current-functions#update_configs)
+[update_configs](Current-Functions#update_configs)
 
-[update_links](current-functions#update_links)
+[update_links](Current-Functions#update_links)
 
-[update_order](current-functions#update_order)
+[update_order](Current-Functions#update_order)
 
-[view_users](current-functions#view_users)
+[view_users](Current-Functions#view_users)
+

@@ -1,0 +1,13 @@
+#!/bin/bash
+
+docs="../PHP-Framework/DOCS.md"
+home="../PHP-Framework.wiki/Home.md"
+change="../PHP-Framework.wiki/Change-Log-v0.2----v1.0.md"
+function="../PHP-Framework.wiki/Current-Functions.md"
+sidebar="../PHP-Framework.wiki/_Sidebar.md"
+
+awk '{if (match($0, "# Change Log")) exit; print}' $docs > $home
+awk '/## Changed/,/`refresh_session`/' $docs > $change
+awk '/# Functions #/ {p=1;next}; p==1 {print} /fjfdklasfdasfd/' $docs > $function
+echo "# Functions #\n" > $sidebar
+grep \#\#\ \` $docs | sort | sed 's/##\|\ \|`//g' | awk '{print "[" $0 "](Current-Functions#"$0")\n"}' >> $sidebar
