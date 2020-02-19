@@ -186,22 +186,55 @@ If it cannot find either `$footer` or `$link` it will return `NULL`.
 `string get_error_message($code)`
 
   Provide a string for an html code and this will return the default error message for that code.
-  Ex. `get_error_message("404") = "Not Found"`.
+  Ex. `get_error_message("404") = "Not Found"`. Default value is `"Unknown Status Code"`.
 
 ## `load_variables_from_database` ##
-`load_variables_from_database()`
+`void load_variables_from_database()`
+
+  To get all the values from the database into the `$_SESSION` variable call this function.
+  It will load all values from `configs` and `loginlinks` as well as abbreviated version of
+  `pages` with `posts` associated.
+  Additionally this also sets `$_SESSION['session_start'] = time()` so session refreshing
+  can happen.
 
 ## `secure_key` ##
-`secure_key($length, $keyspace = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ')`
+`string secure_key($length, $keyspace = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ')`
+
+  This will return a secure randomly generated key of the specified length.
+  If `$keyspace` is defined it will use that for choosing characters, otherwise it will default
+  to all alpha-numeric characters with both lower and upper case.
 
 ## `update_configs` ##
-`update_configs($config_dataset)`
+`void update_configs($config_dataset)`
+
+  This expects an associated array with they key being the setting you want to update and the
+  value the new value for the configs table. The value is expected to be a string. Ex.
+  ```
+  $config_dataset = Array(
+    [debug] => "true",...
+  )
+  ```
+  This function calls `force_refresh()` to make sure every user gets updated info on their next
+  page load.
 
 ## `delete_config` ##
-`delete_config($config_name)`
+`void delete_config($config_name)`
+
+  To remove a config variable from the configs table in the database call this with the setting's
+  name and it will remove it if the setting is not protected.
+
+  This function calls `force_refresh()` to make sure every user gets updated info on their next
+  page load.
 
 ## `create_config` ##
-`create_config($setting, $value, $type, $desc)`
+`void create_config($setting, $value, $type, $desc)`
+
+  This enters a new setting into the configs table in the database. All parameters are expected
+  to be strings. It will fail on duplicate setting name. `$type` can only be `BOOL`, `STRING`,
+  or `INT` and `$value` should be a string representation of that ex. `true = "true"`, `100 = "100"`.
+
+  This function calls `force_refresh()` to make sure every user gets updated info on their next
+  page load.
 
 ## `get_configs` ##
 `get_configs()`
