@@ -8,8 +8,8 @@ function="../PHP-Framework.wiki/Current-Functions.md"
 sidebar="../PHP-Framework.wiki/_Sidebar.md"
 
 awk '{if (match($0, "# Change Log")) exit; print}' $docs > $home
-echo "This wiki was automatically generated from _DOCS.md_ by using the following " >> $home
-echo "[script](create_wiki.sh)\n\`\`\`" >> $home
+echo "This wiki was automatically generated from _DOCS.md_ by using the " >> $home
+echo "[following script](create_wiki.sh)\n\`\`\`" >> $home
 cat $0 >> $home
 echo "\`\`\`" >> $home
 
