@@ -2,7 +2,7 @@
 
 docs="../PHP-Framework/DOCS.md"
 home="../PHP-Framework.wiki/Home.md"
-change="../PHP-Framework.wiki/Change-Log-v0.2----v1.0.md"
+change="../PHP-Framework.wiki/Change-Log-v0.2-to-v1.0.md"
 function="../PHP-Framework.wiki/Current-Functions.md"
 sidebar="../PHP-Framework.wiki/_Sidebar.md"
 

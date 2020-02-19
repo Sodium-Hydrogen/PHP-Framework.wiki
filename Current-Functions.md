@@ -237,28 +237,80 @@ If it cannot find either `$footer` or `$link` it will return `NULL`.
   page load.
 
 ## `get_configs` ##
-`get_configs()`
+`array() get_configs()`
+
+  This will return an array of all the values in the configs table in the database. Ex.
+  ```
+  Array(
+    [debug] => Array(
+      [value] => "true",
+      [type] => "BOOL",
+      [description] => "Activates php errors...",
+      [protected] => 1
+    ),...
+  )
+  ```
 
 ## `clean_long_session_table` ##
-`clean_long_session_table($database)`
+`void clean_long_session_table($database)`
+
+  Checks to see if any extended sessions have expired and delete them if they are expired.
+  `$database` should be an already active database connection.
 
 ## `create_long_session` ##
-`create_long_session()`
+`void create_long_session()`
+
+  This creates an extended session using the username and permissions in `$_SESSION["user"]` and
+  `$_SESSION["permissions"]` then creates a 64 character long secure key and sets a
+  `extendedsession` cookie with the timeout specified. The cookie also has ssl only
+  and http request only for extra security.
 
 ## `destroy_long_session` ##
-`destroy_long_session()`
+`void destroy_long_session()`
+
+  This will destroy the active extended session where `$_COOKIE["extendedsession"]`,
+  `$_SESSION["user"]`, and `$_SESSION["permissions"]`.
 
 ## `login_extended` ##
-`login_extended()`
+`void login_extended()`
+
+  Load the information associated with the extended session key from the database into
+  `$_SESSION`.
 
 ## `logout_all_extended` ##
-`logout_all_extended($username, $privileges)`
+`void logout_all_extended($username, $privileges)`
+
+  This will remove all extended sessions from the database where `$username` and `$privileges`
+  are found. It also forces all sessions where user == `$username` to reload forcing them
+  to logout and have to log back in.
 
 ## `get_all_extended` ##
-`get_all_extended($username = NULL, $privileges = NULL, $key = NULL)`
+`array() get_all_extended($username = NULL, $privileges = NULL, $key = NULL)`
+
+ This returns an array of all sessions with the `$username` and `$privileges` specified, excluding
+ `$key`. If none of the arguments are specified the function will set all arguments equal to the
+ current session's values. Here is a sample return.
+ ```
+ Array(
+   [0] => Array(
+     [ip_address] => "1.1.1.1",
+     [expiration] => 0
+   )
+ )
+ ```
 
 ## `update_order` ##
-`update_order($new_order, $tablename = "pages", $parent = NULL)`
+`void update_order($new_order, $tablename = "pages", $parent = NULL)`
+
+  This will update the order of pages, posts, footer sections, and footer links. It assumes
+  the target table is pages. If you set `$parent` it will run the command for a child element
+  like for posts or footer links. `$new_order` is an array of all the items to be updated. Ex.
+  ```
+  Array(
+    [0] => "Home",...
+  )
+  ```
+  This function forces a site wide refresh to make sure everything is up to date on next load.
 
 ## `save_page` ##
 `save_page($pageContent)`
