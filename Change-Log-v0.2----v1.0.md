@@ -1,18 +1,18 @@
-#### Changed ####
+## Changed ##
 * `get_url($name_of_file)` -> `get_url()`
 * `request_page_head()` -> `request_page_head($second = NULL)`
 * `load_page_head($page_name)` -> `load_page_head($second = NULL)`
 * `viewUsers(` -> `view_users(`
 * `createAccount(` -> `create_account(`
 
-#### Removed ####
+## Removed ##
 * `load_content`
 * `load_footer`
 * `breakup_file`
 * `break_to_end`
 * `is_valid_subpage`
 
-#### Added ####
+## Added ##
 * `queue_header`
 * `queue_body`
 * `fetch_content`
