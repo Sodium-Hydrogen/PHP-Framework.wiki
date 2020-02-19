@@ -313,43 +313,139 @@ If it cannot find either `$footer` or `$link` it will return `NULL`.
   This function forces a site wide refresh to make sure everything is up to date on next load.
 
 ## `save_page` ##
-`save_page($pageContent)`
+`void save_page($pageContent)`
+
+  Save updates to the target page from the values in the `$pageContent` array. Ex.
+  ```
+  Array(
+    [name] => "home",
+    [title] => "Page Title",
+    [direction] => "row",
+    [content] => "Lorem ipsum"
+  )
+  ```
+  This function forces a site wide refresh to make sure everything is up to date on next load.
 
 ## `add_page` ##
-`add_page($newPage)`
+`bool add_page($newPage)`
+
+  Create new page and save it to the database using the same formatted array as `save_page`.
+  If the page already exists then it will return false, otherwise it will create the page
+  and return true.
+
+  This function forces a site wide refresh to make sure everything is up to date on next load.
 
 ## `delete_page` ##
-`delete_page($pageName)`
+`void delete_page($pageName)`
+
+  This will delete the target page if it is not protected.
+
+  This function forces a site wide refresh to make sure everything is up to date on next load.
 
 ## `add_post` ##
-`add_post($post, $parent)`
+`bool add_post($post, $parent)`
+
+  This will add a new page if it doesn't already exists for the current parent. If it does
+  exists it will return false indicating that it couldn't create it, otherwise it will return
+  true and add the post. `$post` uses the same format as `save_post`.
+
+  This function forces a site wide refresh to make sure everything is up to date on next load.
 
 ## `save_post` ##
-`save_post($post, $parent)`
+`bool save_post($post, $parent)`
+
+  This will save the updates to the post from the provided array. Ex.
+  ```
+  Array(
+    [name] => "name",
+    [title] => "Post title",
+    [content] => "Lorem ipsum",
+    [picture] => "/url/to/preview/picture.png"
+  )
+  ```
+
+  This function forces a site wide refresh to make sure everything is up to date on next load.
 
 ## `delete_post` ##
-`delete_post($post, $parent)`
+`bool delete_post($post, $parent)`
+
+  This will delete any post where the `$post` and `$parent` values are both found.
+
+  This function forces a site wide refresh to make sure everything is up to date on next load.
 
 ## `save_footer` ##
-`save_footer($footer, $parent = NULL)`
+`void save_footer($footer, $parent = NULL)`
+
+  This will save any changes made to a footer section according to `$footer`, Ex.
+  ```
+  Array(
+    [name] => "Footer name",
+    [content] => ""
+  )
+  ```
+  If `$parent` is set then it will update the corresponding footerlinks, Ex.
+  ```
+  Array(
+    [name] => "Footer name",
+    [type] => "solid",
+    [icon] => "code",
+    [url] => "/url/for/link"
+  )
+  ```
+  Type and icon are used to find the fontawesome icon.
 
 ## `add_footer` ##
-`add_footer($footer, $parent = NULL)`
+`bool add_footer($footer, $parent = NULL)`
+
+  This will add a new footer section or link if `$parent` is set. This uses the same
+  structure as `save_footer`.
 
 ## `delete_footer` ##
-`delete_footer($name, $parent = NULL)`
+`void delete_footer($name, $parent = NULL)`
+
+  This will delete a footer section if `$parent` is null otherwise it will delete the target
+  footer link.
 
 ## `update_links` ##
-`update_links($raw_links)`
+`void update_links($raw_links)`
+
+  This will update the login header link with new information provided by `$raw_links`. Ex.
+  ```
+  Array(
+    [name] => "Header Link",
+    [url] => "/url/to/file",
+    [min_permission] => 0
+  )
+  ```
+  If the Header link is protected it will only allow `min_permission` to be set.
+
+  This function forces a site wide refresh to make sure everything is up to date on next load.
 
 ## `delete_link` ##
-`delete_link($target)`
+`void delete_link($target)`
+
+  As long as `$target` is set and it's not protected it will delete the row from the database.
+
+  This function forces a site wide refresh to make sure everything is up to date on next load.
 
 ## `add_link` ##
-`add_link($newLink)`
+`bool add_link($newLink)`
+
+  This will check to see if the login header link already exists. If it does then it will return
+  false and stop trying to add it, otherwise it will return true and add the row to the database.
+
+  This function forces a site wide refresh to make sure everything is up to date on next load.
 
 ## `force_refresh` ##
 `force_refresh($target = 'ALL')`
 
+  If `$target` is not set then this function will refresh every already active session.
+  Else if `$target` is set it will make all active sessions with the target username
+  re-authenticate with their extended session cookie.
+
 ## `refresh_session` ##
 `refresh_session()`
+
+  This function evaluates if the current session needs to be refreshed. If it is a general
+  refresh it will only reload all variables, otherwise if it is targeting a user it will
+  make that user re-authenticate themselves with their extended session cookie.
