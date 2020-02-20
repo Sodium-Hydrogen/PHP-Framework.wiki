@@ -23,3 +23,4 @@ if($_SESSION["permissions"] > 90){
 ```
 will create an admin only area requiring permissions greater than 90 to run that code.
 
+----

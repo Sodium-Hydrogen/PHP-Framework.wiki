@@ -1,3 +1,8 @@
+# Themes #
+
+All files for a theme go in `/resources/theme/`. There are only two important files to
+have when creating a theme:
+
 ## page/index.php ##
 This file is called whenever the framework detects that a user is trying to access a page
 as defined by those listed in the pages or posts table in the database. These can be customized

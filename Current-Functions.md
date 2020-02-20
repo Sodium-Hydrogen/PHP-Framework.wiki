@@ -1,3 +1,4 @@
+# Functions #
 
 ## `get_url` ##
 `string get_url()`
@@ -449,3 +450,5 @@ If it cannot find either `$footer` or `$link` it will return `NULL`.
   This function evaluates if the current session needs to be refreshed. If it is a general
   refresh it will only reload all variables, otherwise if it is targeting a user it will
   make that user re-authenticate themselves with their extended session cookie.
+
+  ----

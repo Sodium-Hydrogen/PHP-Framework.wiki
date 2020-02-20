@@ -15,10 +15,10 @@ footer="../PHP-Framework.wiki/_Footer.md"
 
 
 # Page creation
-awk '{if (match($0, "# Theme")) exit; print}' $docs > $home
-awk '/## page\/index\.php /,/----/' $docs > $theme
+awk '/Documentation on/,/----/' $docs > $home
+awk '/# Themes #/,/----/' $docs > $theme
 awk '/## Changed/,/----/' $docs > $change
-awk '/# Functions #/ {p=1;next}; p==1 {print} /fjfdklasfdasfd/' $docs > $function
+awk '/# Functions #/,/----/' $docs > $function
 
 # Side bar creation
 echo "# [Themes](Theme) #" > $sidebar
