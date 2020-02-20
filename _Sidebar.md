@@ -1,3 +1,4 @@
+# [Home](Theme) #
 # [Themes](Theme) #
 # [Change Log](Change-Log-v0.2-to-v1.0) #
 # [Functions](Current-Functions) #

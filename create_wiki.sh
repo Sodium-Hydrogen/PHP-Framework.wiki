@@ -12,13 +12,14 @@ footer="../PHP-Framework.wiki/_Footer.md"
 
 
 # Page creation
-awk '/Documentation on/,/----/' $docs > $home
+awk '/##### Documentation on/,/----/' $docs > $home
 awk '/# Themes #/,/----/' $docs > $theme
 awk '/## Changed/,/----/' $docs > $change
 awk '/# Functions #/,/----/' $docs > $function
 
 # Side bar creation
-echo "# [Themes](Theme) #" > $sidebar
+echo "# [Home](Theme) #" > $sidebar
+echo "# [Themes](Theme) #" >> $sidebar
 echo "# [Change Log](Change-Log-v0.2-to-v1.0) #" >> $sidebar
 echo "# [Functions](Current-Functions) #\n" >> $sidebar
 grep \#\#\ \` $docs | sort | sed 's/##\|\ \|`//g' | awk '{print "[" $0 "](Current-Functions#"$0")\n"}' >> $sidebar

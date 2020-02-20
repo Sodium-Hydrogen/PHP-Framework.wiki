@@ -1,4 +1,4 @@
-Documentation on all the functions provided by `/resources/phpScripts/functions.php`
+##### Documentation on all the functions provided by `/resources/phpScripts/functions.php` #####
 
 To use the authentication page with your own script require `load.php` so anything in the
 root directory would use:
@@ -6,7 +6,7 @@ root directory would use:
 require_once("resources/phpScripts/load.php");
 ```
 And this will load the needed variables into `$_SESSION` _Use `$_SESSION["vars"]` (it is also
-an associated array) to prevent overwriting any important variables_
+an associated array) to prevent overwriting any important variables._
 
 To check if a user is logged in `$_SESSION["user"]` should be set so
 ```

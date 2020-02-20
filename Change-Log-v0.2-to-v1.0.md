@@ -47,4 +47,5 @@
 * `add_link`
 * `force_refresh`
 * `refresh_session`
+
 ----

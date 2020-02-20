@@ -451,4 +451,4 @@ If it cannot find either `$footer` or `$link` it will return `NULL`.
   refresh it will only reload all variables, otherwise if it is targeting a user it will
   make that user re-authenticate themselves with their extended session cookie.
 
-  ----
+----
