@@ -1,25 +1,25 @@
 Documentation on all the functions provided by `/resources/phpScripts/functions.php`
 
-This wiki was automatically generated from _DOCS.md_ by using the 
-[following script](create_wiki.sh)
+To use the authentication page with your own script require `load.php` so anything in the
+root directory would use:
 ```
-#!/bin/bash
-
-docs="../PHP-Framework/DOCS.md"
-
-home="../PHP-Framework.wiki/Home.md"
-change="../PHP-Framework.wiki/Change-Log-v0.2-to-v1.0.md"
-function="../PHP-Framework.wiki/Current-Functions.md"
-sidebar="../PHP-Framework.wiki/_Sidebar.md"
-
-awk '{if (match($0, "# Change Log")) exit; print}' $docs > $home
-echo "This wiki was automatically generated from _DOCS.md_ by using the " >> $home
-echo "[following script](create_wiki.sh)\n\`\`\`" >> $home
-cat $0 >> $home
-echo "\`\`\`" >> $home
-
-awk '/## Changed/,/`refresh_session`/' $docs > $change
-awk '/# Functions #/ {p=1;next}; p==1 {print} /fjfdklasfdasfd/' $docs > $function
-echo "# Functions #\n" > $sidebar
-grep \#\#\ \` $docs | sort | sed 's/##\|\ \|`//g' | awk '{print "[" $0 "](Current-Functions#"$0")\n"}' >> $sidebar
+require_once("resources/phpScripts/load.php");
 ```
+And this will load the needed variables into `$_SESSION` _Use `$_SESSION["vars"]` (it is also
+an associated array) to prevent overwriting any important variables_
+
+To check if a user is logged in `$_SESSION["user"]` should be set so
+```
+if(isset($_SESSION["user"])){
+  ...
+}
+```
+will only run the code in the if statement if a user is logged in and `$_SESSION["permissions"]`
+contains an integer value of their permissions and
+```
+if($_SESSION["permissions"] > 90){
+  ...
+}
+```
+will create an admin only area requiring permissions greater than 90 to run that code.
+
